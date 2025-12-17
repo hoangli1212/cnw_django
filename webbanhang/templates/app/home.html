@@ -1,0 +1,141 @@
+{% extends 'app/base.html' %} {% load static %} {% block banner-slider %}
+<div id="carouselExampleDark" class="carousel carousel-dark slide">
+  <div class="carousel-indicators">
+    <button
+      type="button"
+      data-bs-target="#carouselExampleDark"
+      data-bs-slide-to="0"
+      class="active"
+      aria-current="true"
+      aria-label="Slide 1"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#carouselExampleDark"
+      data-bs-slide-to="1"
+      aria-label="Slide 2"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#carouselExampleDark"
+      data-bs-slide-to="2"
+      aria-label="Slide 3"
+    ></button>
+    <button
+      type="button"
+      data-bs-target="#carouselExampleDark"
+      data-bs-slide-to="3"
+      aria-label="Slide 4"
+    ></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active" data-bs-interval="10000">
+      <img
+        src="{% static 'app/images/banner/test.jpg' %}"
+        class="d-block w-100"
+        alt="First banner image"
+      />
+    </div>
+    <div class="carousel-item" data-bs-interval="2000">
+      <img
+        src="{% static 'app/images/banner/test2.jpg' %}"
+        class="d-block w-100"
+        alt="Second banner image"
+      />
+    </div>
+    <div class="carousel-item">
+      <img
+        src="{% static 'app/images/banner/test3.jpeg' %}"
+        class="d-block w-100"
+        alt="Third banner image"
+      />
+    </div>
+    <div class="carousel-item">
+      <img
+        src="{% static 'app/images/banner/test4.jpg' %}"
+        class="d-block w-100"
+        alt="Fourth banner image"
+      />
+    </div>
+  </div>
+  <button
+    class="carousel-control-prev"
+    type="button"
+    data-bs-target="#carouselExampleDark"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button
+    class="carousel-control-next"
+    type="button"
+    data-bs-target="#carouselExampleDark"
+    data-bs-slide="next"
+  >
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+{%endblock banner-slider %} {% block main-content %}
+<div className="container ">
+  <h1>DANH MỤC MUA HÀNG</h1>
+
+  <div class="product-list">
+    <div class="categories">
+      {% for parent_category in categories %}
+      <div class="category">
+        <img
+          alt="{{ parent_category.name }}"
+          height="300"
+          src="{{ parent_category.image_url }}"
+          width="400"
+        />
+        <div class="category-text">
+          <a
+            href="category/?category={{ parent_category.slug }}"
+            style="
+              text-decoration: none;
+              color: rgb(0, 0, 0);
+              text-transform: uppercase;
+              transition: color 0.3s ease;
+            "
+            onmouseover="this.style.color='#ff5733';"
+            onmouseout="this.style.color='rgb(106, 145, 164)';"
+          >
+            <h2 style="color: rgb(148, 206, 239)">
+              CHO {{ parent_category.name }}
+            </h2>
+          </a>
+
+          {% if parent_category.sub_categories.all %}
+          <!-- Hiển thị danh mục con nếu có -->
+          {% for sub_category in parent_category.sub_categories.all %}
+          <a
+            style="
+              text-decoration: none;
+              color: rgb(224, 32, 99);
+              transition: color 0.3s ease;
+            "
+            href="category/?category={{ parent_category.slug }}/{{ sub_category.slug }}"
+            onmouseover="this.style.color='#ff5733';"
+            onmouseout="this.style.color='rgb(224, 32, 99)';"
+          >
+            <p>{{ sub_category.name }}</p>
+          </a>
+          {% endfor %} {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- Hiển thị các danh mục chính -->
+<img
+  src="https://ananas.vn/wp-content/uploads/Desktop_Homepage_Banner01.jpg"
+  alt=""
+  width="100%"
+/>
+
+{% endblock main-content %}

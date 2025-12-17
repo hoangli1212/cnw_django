@@ -1,0 +1,99 @@
+{% extends 'app/base.html' %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Login</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'path_to_your_css.css' %}" />
+  </head>
+  <body>
+    {% block login %}
+    <section class="vh-100">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- Left Column -->
+          <div
+            class="col-md-6 text-black d-flex flex-column justify-content-center align-items-start px-5"
+          >
+            <div class="px-5">
+              <i class="fas fa-crow fa-2x me-3 mb-3" style="color: #709085"></i>
+              <span class="h1 fw-bold">Logo</span>
+            </div>
+            <form method="POST" class="px-5" style="width: 23rem">
+              {% csrf_token %}
+              <h3 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px">
+                Log in
+              </h3>
+              <!-- Username Input -->
+              <div class="form-outline mb-4">
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  class="form-control form-control-lg"
+                  required
+                />
+                <label class="form-label" for="username">Username</label>
+              </div>
+              <!-- Password Input -->
+              <div class="form-outline mb-4">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control form-control-lg"
+                  required
+                />
+                <label class="form-label" for="password">Password</label>
+              </div>
+              <!-- Submit Button -->
+              <div class="pt-1 mb-4">
+                <button type="submit" class="btn btn-info btn-lg btn-block">
+                  Login
+                </button>
+              </div>
+              <!-- Register Link -->
+              <p>
+                Chưa có tài khoản ?
+                <a href="{% url 'register' %}" class="link-info"
+                  >Nhấn vào đây để đăng ký</a
+                >
+              </p>
+              <!-- Messages -->
+              {% for message in messages %}
+              <p id="message" class="text-center text-danger">{{ message }}</p>
+              {% endfor %}
+            </form>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-md-6 px-0 d-none d-md-block">
+            <img
+              src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/img3.webp"
+              alt="Login image"
+              class="w-100 vh-100"
+              style="object-fit: cover; object-position: left"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+    {% endblock login %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

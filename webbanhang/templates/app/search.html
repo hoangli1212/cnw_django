@@ -1,0 +1,77 @@
+{% extends 'app/base.html' %} {% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="" />
+  </head>
+  <body>
+    {% block login %}
+    <h5>Results for search: "{{ searched }}"</h5>
+    <br />
+
+    <!-- Container to hold the search results -->
+    <div class="container-fluid mt-3 mb-3">
+      <div class="row g-3 justify-content-center">
+        {% for product in keys %}
+        <div class="col-md-4">
+          <!-- Product Card -->
+          <div class="card" style="width: 100%">
+            <div
+              class="d-flex justify-content-between align-items-center p-2 first"
+            ></div>
+
+            <!-- Product Image -->
+            <img
+              src="{{ product.imageURL }}"
+              class="img-fluid product-image"
+              alt="{{ product.name }}"
+              height="400"
+            />
+
+            <!-- Product Details -->
+            <div class="product-detail-container">
+              <div class="d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">{{ product.name }}</h6>
+                <span class="text-danger font-weight-bold"
+                  >${{ product.price }}</span
+                >
+              </div>
+              <div
+                class="d-flex justify-content-between align-items-center mt-2"
+              ></div>
+
+              <!-- Buttons to Add to Cart and View Details -->
+              <div class="mt-3 row justify-content-center">
+                <div class="col-6 d-flex justify-content-center">
+                  <button
+                    data-product="{{ product.id }}"
+                    data-action="add"
+                    class="btn btn-outline-secondary add-btn update-cart w-100"
+                  >
+                    <i class="fa fa-shopping-cart"></i> Add to Cart
+                  </button>
+                </div>
+                <div class="col-6 d-flex justify-content-center">
+                  <!-- Updated link to pass the slug instead of id -->
+                  <a
+                    href="{% url 'detail' product.slug %}"
+                    class="btn btn-outline-success"
+                  >
+                    <i class="fa fa-eye"></i> Xem chi tiết
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endblock login %}
+  </body>
+</html>
